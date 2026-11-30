@@ -1,0 +1,8 @@
+{
+  "seed": 20261104,
+  "learning_rate": 5e-05,
+  "warmup_steps": 40,
+  "checkpoints_every": 500,
+  "av_validation_every": 250,
+  "video_loss_weight": 0.0
+}

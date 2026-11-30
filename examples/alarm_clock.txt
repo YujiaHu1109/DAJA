@@ -1,0 +1,23 @@
+subject_definitions:
+<Video 1> is the original source video for this addition edit, providing its complete timeline, composition and camera movement.
+<Subject 1> is the tabletop and its surrounding setting in <Video 1>.
+<Audio 1> is the enabled synchronized soundtrack of <Video 1>, supplying the original audio for this edit.
+
+summary:
+[video editing + audio reuse] The target video is an edited version of <Video 1>. Add an alarm clock resting securely on the table, visibly ringing with small mechanical vibration. Preserve the rest of <Subject 1>, the original camera behavior and the approximately 4.84-second source duration. Preserve the original sounds and add alarm-clock ringing from the added clock, coordinated with its vibration.
+
+retention_analysis:
+<Video 1> (timeline, framing and camera structure): fully_preserved - retain the source's playback timing, viewpoint and camera trajectory; do not introduce new cuts or retime the footage.
+<Subject 1> (appears in [Shot 1]): fully_preserved - preserve the original setting and existing subjects, making only the localized interaction, occlusion or environmental movement explicitly required by this addition.
+<Audio 1>: partially_copy - Preserve the original sounds and add alarm-clock ringing from the added clock, coordinated with its vibration. Keep the existing soundtrack at its original timing and level.
+
+detailed_description:
+Match the photographic appearance, lighting, perspective and image texture of <Video 1>.
+[Shot 1] Preserve <Subject 1> and its source framing throughout the clip. Add an alarm clock resting securely on the table, visibly ringing with small mechanical vibration. Integrate the addition at the specified location with consistent scale, depth, contact and shadows; retain the existing subjects and their movements. The sound is an in-scene object sound, not a soundtrack cue. Follow the original camera movement rather than reframing to showcase the addition. Do not append a new shot, loop the source, slow down the scene or extend it beyond its original endpoint.
+Throughout this same interval, process <Audio 1> as follows: Preserve the original sounds and add alarm-clock ringing from the added clock, coordinated with its vibration. Keep the added sound aligned with its visible source and action. Do not replace existing speech or introduce unrelated sound effects.
+
+overall_soundscape:
+The existing ambience and physical sounds of <Audio 1> remain continuous, with alarm-clock ringing from the added clock, coordinated with its vibration added.
+
+non_diegetic_music:
+Do not add a score. Preserve any existing music unrelated to the requested audio edit.

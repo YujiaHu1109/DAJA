@@ -1,0 +1,14 @@
+# Install the matching CUDA builds of torch and torchvision first (see README).
+diffusers==0.41.0
+huggingface-hub==1.33.0
+accelerate==1.12.0
+transformers==5.6.0
+safetensors==0.8.0
+av==19.0.1
+numpy==2.3.3
+soundfile==0.14.0
+pillow==11.3.0
+einops==0.8.1
+ftfy==6.3.1
+librosa==1.0.1
+sentencepiece==0.2.1

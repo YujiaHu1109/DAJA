@@ -1,0 +1,130 @@
+# DAJA
+
+**Decoupled Adaptation, Joint Alteration: Instruction-Guided Audio-Video Editing Made Simple**
+
+**Yujia Hu** and **Songhua Liu**
+
+[![Paper (temporary link to SVEET)](https://img.shields.io/badge/Paper-SVEET%20%28temporary%20link%29-b31b1b)](https://arxiv.org/abs/2609.24788)
+[![DAJA weights on Hugging Face](https://img.shields.io/badge/Hugging%20Face-DAJA%20weights-ffcb46)](https://huggingface.co/Cicici1109/DAJA)
+
+**DAJA** edits objects and their sounds from a single instruction while preserving the rest of the scene. We freeze a pretrained audio-video model and train adapters on its source and target audio tokens, using audio-only editing pairs and a small set of paired audio-video examples. A two-stage planner identifies which objects and sounds an edit affects, then translates that analysis into a generation prompt. On a 180-case benchmark, DAJA improves both visual and audio editing fidelity over the pretrained model.
+
+<table align="center">
+  <tr><td><a href="assets/DAJA_video.mp4">DAJA_video.mp4</a></td></tr>
+  <tr><td><video controls playsinline preload="metadata" width="100%" poster="assets/DAJA_video_cover.png" src="assets/DAJA_video.mp4"></video></td></tr>
+  <tr><td align="center"><em>Turn on the sound and wear headphones to hear the edits.</em></td></tr>
+</table>
+
+## Installation
+
+From the repository root on a Linux machine with NVIDIA GPUs, install PyTorch for CUDA 12.8 and the project dependencies.
+
+```bash
+conda create -n daja -c conda-forge python=3.13 ffmpeg pip -y
+conda activate daja
+python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements.txt
+```
+
+## Checkpoints
+
+Download the [MiniMax-H3 Ref2VA backbone](https://huggingface.co/MiniMaxAI/MiniMax-H3) and the [DAJA adapter](https://huggingface.co/Cicici1109/DAJA). The adapter requires a Hugging Face account with repository access.
+
+```bash
+hf download MiniMaxAI/MiniMax-H3 \
+  --revision 42ed227ee7df40d41602854ae760620d6eb651fe \
+  --include 'model_index.json' --include 'modular_model_index.json' --include 'LICENSE' \
+  --include 'transformer_ref/*' --include 'text_encoder/*' \
+  --include 'tokenizer/*' --include 'processor/*' \
+  --include 'vae/*' --include 'audio_vae/*' \
+  --include 'scheduler/*' --include 'audio_scheduler/*' \
+  --local-dir weights/MiniMax-H3
+```
+
+```bash
+hf auth login
+hf download Cicici1109/DAJA daja_h3_lora.pt --local-dir weights/DAJA
+```
+
+## Inference
+
+Provide a source video with audio and an H3 Ref2VA edit prompt. The [ringing alarm clock example](examples/alarm_clock.txt) shows how to describe the visual edit, the sound change, and what to preserve.
+
+DAJA generates video at H3’s native 24 FPS. If your source clip uses a different frame rate, resample it to a constant 24 FPS before inference to preserve its timing.
+
+<details>
+<summary>Convert a clip to 24 FPS with FFmpeg</summary>
+
+```bash
+ffmpeg -i source.mp4 -map 0:v:0 -map 0:a:0 -vf fps=24 \
+  -c:v libx264 -crf 18 -c:a aac -b:a 192k source_24fps.mp4
+```
+
+</details>
+
+Select one GPU for inference. The default resolution is **1344 × 768**. Memory use increases with clip length and resolution.
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python -m daja.infer \
+  --model weights/MiniMax-H3 --adapter weights/DAJA/daja_h3_lora.pt \
+  --video source_24fps.mp4 --prompt edit_prompt.txt --output runs/hd
+```
+
+For a quick **576 × 320** preview, add `--resolution low` and set `--output runs/low`. Each run writes the edited video to `results/lora/case/pred.mp4` under its output directory.
+
+## Data preparation
+
+Each example pairs a source with its edited target and an H3 prompt. Group addition, removal, and replacement examples by modality. For audio-only pairs, encode the two soundtracks into an `h3_audio_only_v1` cache with zero video tokens. For audio-video pairs, encode both clips with their soundtracks into an `h3_ref2va_pair_v1` cache. The trainer reads these precomputed caches.
+
+```text
+data/
+├── audio_train.jsonl       # Audio-only training pairs
+├── av_train.jsonl          # Audio-video training pairs
+├── av_validation.jsonl     # Held-out audio-video pairs
+└── caches/
+    ├── audio/remove_bark.pt
+    ├── av/add_alarm.pt
+    └── av/replace_bell.pt
+```
+
+Write one JSON object per pair. Use the same `id` and exact prompt text used to encode the cache. Relative `latent_cache` paths resolve from the manifest directory.
+
+**Audio-only row**
+
+```json
+{"id":"remove_bark","latent_cache":"caches/audio/remove_bark.pt","h3_prompt":"<full H3 prompt used during encoding>"}
+```
+
+**Audio-video row**  
+Both audio-video manifests also require `training_approved: true` and a nonempty `review_evidence` describing the actual review.
+
+```json
+{"id":"add_alarm","latent_cache":"caches/av/add_alarm.pt","h3_prompt":"<full H3 prompt used during encoding>","training_approved":true,"review_evidence":"<review note for this pair>"}
+```
+
+Keep all three manifests nonempty and use separate source clips for training and validation. See the [cache loader](daja/training/data.py) and [Ref2VA cache layout](daja/core/ref2va_conditioning.py) for tensor fields.
+
+## Training
+
+Train rank-64 Q/K/V/O audio adapters from H3 Base using target-audio flow matching. Each GPU holds a complete model and processes one example per update. The eight GPUs below train one adapter together with a global batch size of eight. Each cycle draws four audio-only batches and one audio-video batch.
+
+```bash
+CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 python -m daja.train \
+  --model weights/MiniMax-H3 --data data --output runs/train --steps 1000
+```
+
+For a single-GPU check, use `CUDA_VISIBLE_DEVICES=0` and `--steps 5` to include an audio-video update. By default, each process stores saved audio-video activations in host RAM. Training settings are in [configs/train.json](configs/train.json). To use the checkpoint from the eight-GPU example, pass `runs/train/checkpoints_dp8/step_01000.pt` to `--adapter`.
+
+## Acknowledgements
+
+DAJA builds on [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) and [Diffusers](https://github.com/huggingface/diffusers). The backbone is distributed under the [MiniMax H3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE).
+
+## Citation
+
+```bibtex
+@misc{hu2026daja,
+  title  = {Decoupled Adaptation, Joint Alteration: Instruction-Guided Audio-Video Editing Made Simple},
+  author = {Hu, Yujia and Liu, Songhua},
+  year   = {2026}
+}
+```

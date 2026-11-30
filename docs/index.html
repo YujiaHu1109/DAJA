@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DAJA edits objects and their sounds from a single instruction. Explore synchronized audio-video editing examples and comparisons.">
+<meta name="theme-color" content="#f9f9fb"><title>DAJA · Instruction-Guided Audio-Video Editing</title>
+<link rel="stylesheet" href="style.css"><script defer src="cases.js"></script><script defer src="page.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="#main" aria-label="DAJA home"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>DAJA</a>
+<nav aria-label="Page sections"><a href="#abstract">Abstract</a><a href="#pipeline">Pipeline</a><a href="#comparison">Comparison</a><a href="#visualization">Visualization</a></nav></div></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="title"><div class="hero-heading"><span class="wordmark" aria-hidden="true"><i>D</i><i>A</i><i>J</i><i>A</i></span>
+<h1 id="title">Decoupled Adaptation, Joint Alteration<span class="sr">:</span></h1>
+<p class="subtitle">Instruction-Guided Audio-Video Editing Made Simple</p>
+<p class="authors">Yujia Hu<span aria-hidden="true">·</span>Songhua Liu</p>
+<div class="resources"><a href="#overview"><span class="play-icon" aria-hidden="true">▶</span> Overview video</a><a href="downloads/DAJA-code.zip" download><span class="code-icon" aria-hidden="true">&lt;/&gt;</span> Code</a><a href="https://huggingface.co/Cicici1109/DAJA"><span class="weights-icon" aria-hidden="true">▦</span> Model weights</a></div></div>
+<div id="teaser-cases" class="teaser-cases" aria-label="Featured source and edited video pairs"></div>
+</section>
+<section class="text-section wrap" id="abstract">
+  <h2>Abstract</h2>
+  <div class="prose"><p><strong>DAJA</strong> edits objects and their sounds from a single instruction while preserving the rest of the scene. We freeze a pretrained audio-video model and train adapters on its source and target audio tokens, using audio-only editing pairs and a small set of paired audio-video examples. A two-stage planner identifies which objects and sounds an edit affects, then translates that analysis into a generation prompt. On a 180-case benchmark, DAJA improves both visual and audio editing fidelity over the pretrained model.</p></div>
+</section>
+<section class="wrap section overview-section" id="overview" aria-labelledby="overview-heading">
+  <h2 id="overview-heading">Overview Video</h2>
+  <video class="overview" controls playsinline preload="none" poster="media/overview-cover.png" src="media/overview.mp4" aria-labelledby="overview-heading"></video>
+</section>
+<section class="wrap section" id="pipeline"><h2>Pipeline</h2><figure class="pipeline"><a href="media/pipeline.webp" aria-label="Open the full-resolution DAJA pipeline diagram"><img src="media/pipeline.webp" loading="lazy" width="2000" height="1061" alt="DAJA architecture: separate source and target audio adapters in H3, mixed audio-only and audio-video training pairs, and a thinking stage followed by a prompt-writing stage."></a><figcaption>Audio-specific adaptation, mixed supervision, and two-stage edit planning.</figcaption></figure></section>
+<section class="band" id="comparison">
+  <div class="wrap media-wrap section">
+    <h2>Comparison with State-of-the-Art Methods</h2>
+    <div id="comparison-rows" class="comparison-rows"></div>
+  </div>
+</section>
+<section class="wrap media-wrap section" id="visualization">
+  <h2>More Visualization Results</h2>
+  <div id="more-rows" class="more-rows"></div>
+</section>
+<section id="citation" class="citation"><div class="wrap"><div class="citation-head"><h2>BibTeX</h2><button id="copy" type="button">Copy citation</button></div><pre><code id="bib">@misc{hu2026daja,
+  title  = {Decoupled Adaptation, Joint Alteration:
+            Instruction-Guided Audio-Video Editing Made Simple},
+  author = {Hu, Yujia and Liu, Songhua},
+  year   = {2026}
+}</code></pre></div></section>
+</main><footer class="wrap"><a class="brand" href="#main" aria-label="Return to the top">DAJA</a><a href="#main">Back to top</a></footer>
+</body></html>
