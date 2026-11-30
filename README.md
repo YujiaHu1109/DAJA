@@ -16,7 +16,7 @@
 
 ## TODO
 
-- [ ] Release the two-stage planner that analyzes the source video and audio and writes the H3 editing prompt.
+- [x] Release the [two-stage edit planner](#two-stage-edit-planning).
 
 ## Installation
 
@@ -51,8 +51,6 @@ hf download Cicici1109/DAJA daja_h3_lora.pt --local-dir weights/DAJA
 
 ## Inference
 
-Provide a source video with audio and an H3 Ref2VA edit prompt. The [ringing alarm clock example](examples/alarm_clock.txt) shows how to describe the visual edit, the sound change, and what to preserve.
-
 DAJA generates video at H3’s native 24 FPS. If your source clip uses a different frame rate, resample it to a constant 24 FPS before inference to preserve its timing.
 
 <details>
@@ -65,12 +63,36 @@ ffmpeg -i source.mp4 -map 0:v:0 -map 0:a:0 -vf fps=24 \
 
 </details>
 
+### Two-stage edit planning
+
+Given a source clip with audio, an instruction and its edit type (`add`, `remove` or `replace`), the planner writes an H3 Ref2VA prompt. [Qwen3-Omni-30B-A3B-Thinking](https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Thinking) analyzes the frames and soundtrack. [Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) uses that analysis and three reference examples to write the prompt. The two models run sequentially on one GPU in BF16.
+
+Download the planner checkpoints once.
+
+```bash
+hf download Qwen/Qwen3-Omni-30B-A3B-Thinking --local-dir weights/Qwen3-Omni-30B-A3B-Thinking
+hf download Qwen/Qwen3-8B --local-dir weights/Qwen3-8B
+```
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python -m daja.plan \
+  --video source_24fps.mp4 --edit-type add \
+  --instruction "Add a ringing alarm clock on the table. Preserve the rest of the scene and its sounds." \
+  --output runs/plan
+```
+
+The planner saves the source analysis to `runs/plan/analysis.json` and the generated prompt to `runs/plan/h3_prompt.txt`. To use existing local checkpoints, pass their directories with `--thinker` and `--writer`.
+
+### Generate the edited video
+
+Use the generated prompt below, or pass an existing H3 prompt such as the [alarm clock example](examples/alarm_clock.txt) to `--prompt`.
+
 Select one GPU for inference. The default resolution is **1344 × 768**. Memory use increases with clip length and resolution.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python -m daja.infer \
   --model weights/MiniMax-H3 --adapter weights/DAJA/daja_h3_lora.pt \
-  --video source_24fps.mp4 --prompt edit_prompt.txt --output runs/hd
+  --video source_24fps.mp4 --prompt runs/plan/h3_prompt.txt --output runs/hd
 ```
 
 For a quick **576 × 320** preview, add `--resolution low` and set `--output runs/low`. Each run writes the edited video to `results/lora/case/pred.mp4` under its output directory.

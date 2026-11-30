@@ -19,6 +19,7 @@ from diffusers.modular_pipelines.minimax_h3.modular_pipeline import (
 )
 from diffusers.modular_pipelines.modular_pipeline import PipelineState
 
+from daja.core import H3_PROMPT_SECTIONS
 from daja.core.ref2va_conditioning import build_bundle
 from daja.inference import RESOLUTIONS, add_resolution_argument
 
@@ -65,15 +66,7 @@ def main():
     if valid_frames < 1:
         raise ValueError("Empty source video")
     padded_frames = max(22, 5 + 17 * ((valid_frames - 5 + 16) // 17))
-    required_sections = (
-        "subject_definitions",
-        "summary",
-        "retention_analysis",
-        "detailed_description",
-        "overall_soundscape",
-        "non_diegetic_music",
-    )
-    missing = [key for key in required_sections if key + ":" not in prompt]
+    missing = [key for key in H3_PROMPT_SECTIONS if key + ":" not in prompt]
     if missing:
         raise ValueError(f"Missing H3 prompt sections: {missing}")
     duration = padded_frames / 24
