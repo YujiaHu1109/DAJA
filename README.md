@@ -10,10 +10,13 @@
 **DAJA** edits objects and their sounds from a single instruction while preserving the rest of the scene. We freeze a pretrained audio-video model and train adapters on its source and target audio tokens, using audio-only editing pairs and a small set of paired audio-video examples. A two-stage planner identifies which objects and sounds an edit affects, then translates that analysis into a generation prompt. On a 180-case benchmark, DAJA improves both visual and audio editing fidelity over the pretrained model.
 
 <table align="center">
-  <tr><td><a href="assets/DAJA_video.mp4">DAJA_video.mp4</a></td></tr>
-  <tr><td><video controls playsinline preload="metadata" width="100%" poster="assets/DAJA_video_cover.png" src="assets/DAJA_video.mp4"></video></td></tr>
+  <tr><td align="center"><a href="assets/DAJA_video.mp4"><img src="assets/DAJA_video_cover.png" alt="Watch the DAJA overview video" width="960"></a></td></tr>
   <tr><td align="center"><em>Turn on the sound and wear headphones to hear the edits.</em></td></tr>
 </table>
+
+## TODO
+
+- [ ] Release the two-stage planner that analyzes the source video and audio and writes the H3 editing prompt.
 
 ## Installation
 
@@ -28,7 +31,7 @@ python -m pip install -r requirements.txt
 
 ## Checkpoints
 
-Download the [MiniMax-H3 Ref2VA backbone](https://huggingface.co/MiniMaxAI/MiniMax-H3) and the [DAJA adapter](https://huggingface.co/Cicici1109/DAJA). The adapter requires a Hugging Face account with repository access.
+Download the [MiniMax-H3 Ref2VA backbone](https://huggingface.co/MiniMaxAI/MiniMax-H3) and the [DAJA adapter](https://huggingface.co/Cicici1109/DAJA).
 
 ```bash
 hf download MiniMaxAI/MiniMax-H3 \
@@ -112,8 +115,6 @@ Train rank-64 Q/K/V/O audio adapters from H3 Base using target-audio flow matchi
 CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 python -m daja.train \
   --model weights/MiniMax-H3 --data data --output runs/train --steps 1000
 ```
-
-For a single-GPU check, use `CUDA_VISIBLE_DEVICES=0` and `--steps 5` to include an audio-video update. By default, each process stores saved audio-video activations in host RAM. Training settings are in [configs/train.json](configs/train.json). To use the checkpoint from the eight-GPU example, pass `runs/train/checkpoints_dp8/step_01000.pt` to `--adapter`.
 
 ## Acknowledgements
 
