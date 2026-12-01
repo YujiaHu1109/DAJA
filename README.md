@@ -103,7 +103,7 @@ CUDA_VISIBLE_DEVICES=0 python -m daja.infer \
   --video source_24fps.mp4 --prompt runs/plan/h3_prompt.txt --output runs/hd
 ```
 
-For a quick **576 × 320** preview, add `--resolution low` and set `--output runs/low`. Each run writes the edited video to `results/lora/case/pred.mp4` under its output directory.
+For a quick **576 × 320** preview, add `--resolution low` and set `--output runs/low`. Note that each run writes the edited video to `results/lora/case/pred.mp4` under its output directory.
 
 ## Data preparation
 
