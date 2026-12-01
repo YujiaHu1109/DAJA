@@ -8,7 +8,7 @@
 
 > **Decoupled Adaptation, Joint Alteration: Instruction-Guided Audio-Video Editing Made Simple**
 > <br>
-> Yujia Hu and Songhua Liu
+> Yujia Hu and [Songhua Liu](https://huage001.github.io)
 > <br>
 > Shanghai Jiao Tong University
 
