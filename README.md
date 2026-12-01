@@ -4,7 +4,7 @@
 
 **Yujia Hu** and **Songhua Liu**
 
-[![Paper (temporary link to SVEET)](https://img.shields.io/badge/Paper-SVEET%20%28temporary%20link%29-b31b1b)](https://arxiv.org/abs/2609.24788)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.41728-b31b1b.svg)](https://arxiv.org/abs/2611.41728)
 [![DAJA weights on Hugging Face](https://img.shields.io/badge/Hugging%20Face-DAJA%20weights-ffcb46)](https://huggingface.co/Cicici1109/DAJA)
 
 **DAJA** edits objects and their sounds from a single instruction while preserving the rest of the scene. We freeze a pretrained audio-video model and train adapters on its source and target audio tokens, using audio-only editing pairs and a small set of paired audio-video examples. A two-stage planner identifies which objects and sounds an edit affects, then translates that analysis into a generation prompt. On a 180-case benchmark, DAJA improves both visual and audio editing fidelity over the pretrained model.
@@ -152,6 +152,10 @@ DAJA builds on [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) and [Di
 @misc{hu2026daja,
   title  = {Decoupled Adaptation, Joint Alteration: Instruction-Guided Audio-Video Editing Made Simple},
   author = {Hu, Yujia and Liu, Songhua},
-  year   = {2026}
+  year   = {2026},
+  eprint = {2611.41728},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url    = {https://arxiv.org/abs/2611.41728}
 }
 ```
