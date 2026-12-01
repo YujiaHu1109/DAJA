@@ -1,11 +1,17 @@
-# DAJA
+# Decoupled Adaptation, Joint Alteration: Instruction-Guided Audio-Video Editing Made Simple
 
-**Decoupled Adaptation, Joint Alteration: Instruction-Guided Audio-Video Editing Made Simple**
+<br>
 
-**Yujia Hu** and **Songhua Liu**
+<a href="https://arxiv.org/abs/2611.41728"><img src="https://img.shields.io/badge/arXiv%20paper-2611.41728-b31b1b.svg" alt="arXiv"></a>
+<a href="https://huggingface.co/Cicici1109/DAJA"><img src="https://img.shields.io/badge/🤗_HuggingFace-Model-ffbd45.svg" alt="Hugging Face Model"></a>
 
-[![arXiv](https://img.shields.io/badge/arXiv-2611.41728-b31b1b.svg)](https://arxiv.org/abs/2611.41728)
-[![DAJA weights on Hugging Face](https://img.shields.io/badge/Hugging%20Face-DAJA%20weights-ffcb46)](https://huggingface.co/Cicici1109/DAJA)
+> **Decoupled Adaptation, Joint Alteration: Instruction-Guided Audio-Video Editing Made Simple**
+> <br>
+> Yujia Hu and Songhua Liu<sup>*</sup>
+> <br>
+> Shanghai Jiao Tong University
+>
+> <sup>*</sup> Corresponding author
 
 **DAJA** edits objects and their sounds from a single instruction while preserving the rest of the scene. We freeze a pretrained audio-video model and train adapters on its source and target audio tokens, using audio-only editing pairs and a small set of paired audio-video examples. A two-stage planner identifies which objects and sounds an edit affects, then translates that analysis into a generation prompt. On a 180-case benchmark, DAJA improves both visual and audio editing fidelity over the pretrained model.
 
