@@ -9,10 +9,9 @@
 
 **DAJA** edits objects and their sounds from a single instruction while preserving the rest of the scene. We freeze a pretrained audio-video model and train adapters on its source and target audio tokens, using audio-only editing pairs and a small set of paired audio-video examples. A two-stage planner identifies which objects and sounds an edit affects, then translates that analysis into a generation prompt. On a 180-case benchmark, DAJA improves both visual and audio editing fidelity over the pretrained model.
 
-<table align="center">
-  <tr><td align="center"><a href="assets/DAJA_video.mp4"><img src="assets/DAJA_video_cover.png" alt="Watch the DAJA overview video" width="960"></a></td></tr>
-  <tr><td align="center"><em>Turn on the sound and wear headphones to hear the edits.</em></td></tr>
-</table>
+https://github.com/user-attachments/assets/ff3f2979-99c0-4e8c-81ec-2d100be0e603
+
+*Turn on the sound and wear headphones to hear the edits.*
 
 ## Installation
 
